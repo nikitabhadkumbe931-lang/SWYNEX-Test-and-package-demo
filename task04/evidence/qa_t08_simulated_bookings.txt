@@ -1,0 +1,29 @@
+T08 simulated bookings scenario
+OK   8 simulated bookings loaded, counts
+       expected: {'open': 5, 'pending': 2, 'closed': 1, 'cancelled': 0}
+       observed: {'open': 5, 'pending': 2, 'closed': 1, 'cancelled': 0}
+OK   confirm 0101 (Tech-A 09:00 held by 0102)
+       expected: 'SlotOccupiedError'
+       observed: 'SlotOccupiedError'
+OK   confirm 0103 (Tech-B 10:30 free)
+       expected: 'pending'
+       observed: 'pending'
+OK   confirm 0105 (Tech-B 14:00 held by 0104)
+       expected: 'SlotOccupiedError'
+       observed: 'SlotOccupiedError'
+OK   confirm 0108 (technician missing)
+       expected: 'MissingValueError'
+       observed: 'MissingValueError'
+OK   confirm 0107 (Tech-C 10:30 free)
+       expected: 'pending'
+       observed: 'pending'
+OK   confirm 0105 after 0104 is cancelled
+       expected: 'pending'
+       observed: 'pending'
+OK   final counts
+       expected: {'open': 2, 'pending': 4, 'closed': 1, 'cancelled': 1}
+       observed: {'open': 2, 'pending': 4, 'closed': 1, 'cancelled': 1}
+OK   reloaded file equals memory
+       expected: True
+       observed: True
+RESULT: PASS

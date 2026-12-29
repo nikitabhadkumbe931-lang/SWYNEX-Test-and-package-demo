@@ -1,0 +1,1 @@
+Task 03 tests against current booking_state.py: 8 passed, 0 failed

@@ -1,0 +1,44 @@
+T07 corrupted or wrong state files are reported and never overwritten
+OK   empty (0 bytes): rejected
+       expected: 'StateFileError: state file is corrupted'
+       observed: 'StateFileError: state file is corrupted'
+OK   empty (0 bytes): file not overwritten
+       expected: ''
+       observed: ''
+OK   cut off JSON: rejected
+       expected: 'StateFileError: state file is corrupted'
+       observed: 'StateFileError: state file is corrupted'
+OK   cut off JSON: file not overwritten
+       expected: '{"bookings": {'
+       observed: '{"bookings": {'
+OK   a list: rejected
+       expected: 'StateFileError: state file is corrupted'
+       observed: 'StateFileError: state file is corrupted'
+OK   a list: file not overwritten
+       expected: '[]'
+       observed: '[]'
+OK   bookings is null: rejected
+       expected: 'StateFileError: state file is corrupted'
+       observed: 'StateFileError: state file is corrupted'
+OK   bookings is null: file not overwritten
+       expected: '{"bookings": null, "history": []}'
+       observed: '{"bookings": null, "history": []}'
+OK   unknown status: rejected
+       expected: 'StateFileError: state file is corrupted'
+       observed: 'StateFileError: state file is corrupted'
+OK   unknown status: file not overwritten
+       expected: '{"bookings": {"B1": {"booking_id":"B1","service":"Repair","slot":"09:00","status":"weird","technician":"Tech-A"}}, "history": []}'
+       observed: '{"bookings": {"B1": {"booking_id":"B1","service":"Repair","slot":"09:00","status":"weird","technician":"Tech-A"}}, "history": []}'
+OK   record id differs from its key: rejected
+       expected: 'StateFileError: state file is corrupted'
+       observed: 'StateFileError: state file is corrupted'
+OK   record id differs from its key: file not overwritten
+       expected: '{"bookings": {"B1": {"booking_id":"OTHER","service":"Repair","slot":"09:00","status":"open","technician":"Tech-A"}}, "history": []}'
+       observed: '{"bookings": {"B1": {"booking_id":"OTHER","service":"Repair","slot":"09:00","status":"open","technician":"Tech-A"}}, "history": []}'
+OK   missing 'history': rejected
+       expected: 'StateFileError: state file is corrupted'
+       observed: 'StateFileError: state file is corrupted'
+OK   missing 'history': file not overwritten
+       expected: '{"bookings": {}}'
+       observed: '{"bookings": {}}'
+RESULT: PASS

@@ -1,0 +1,275 @@
+T01 normal input, offline, every command in a new process
+OK   init practice-data.csv (exit code, output)
+       expected: (0, 'OK: loaded 24 records into <tmp>/state.json')
+       observed: (0, 'OK: loaded 24 records into <tmp>/state.json')
+OK   offline: network attempts during init
+       expected: '[offline] network attempts: 0'
+       observed: '[offline] network attempts: 0'
+OK   status counts at start
+       expected: "status counts: {'open': 3, 'pending': 10, 'closed': 11, 'cancelled': 0}"
+       observed: "status counts: {'open': 3, 'pending': 10, 'closed': 11, 'cancelled': 0}"
+OK   confirm BOOKING-0022 (Tech-A 10:30 free)
+       expected: (0, 'OK: BOOKING-0022 is now pending')
+       observed: (0, 'OK: BOOKING-0022 is now pending')
+OK   complete BOOKING-0022
+       expected: (0, 'OK: BOOKING-0022 is now closed')
+       observed: (0, 'OK: BOOKING-0022 is now closed')
+OK   cancel BOOKING-0013
+       expected: (0, 'OK: BOOKING-0013 is now cancelled')
+       observed: (0, 'OK: BOOKING-0013 is now cancelled')
+OK   status counts after restart
+       expected: "status counts: {'open': 1, 'pending': 10, 'closed': 12, 'cancelled': 1}"
+       observed: "status counts: {'open': 1, 'pending': 10, 'closed': 12, 'cancelled': 1}"
+OK   offline: network attempts during the last command
+       expected: '[offline] network attempts: 0'
+       observed: '[offline] network attempts: 0'
+RESULT: PASS
+
+T02 empty and missing input
+OK   header-only CSV (exit code, message)
+       expected: (1, 'REJECTED (InputError): input has no records (empty file)')
+       observed: (1, 'REJECTED (InputError): input has no records (empty file)')
+OK   no state file created by the failed init
+       expected: False
+       observed: False
+OK   missing CSV file (exit code, starts with)
+       expected: (1, True)
+       observed: (1, True)
+OK   command before init (exit code, message)
+       expected: (1, "REJECTED (StateFileError): state file not found: <tmp>/s2.json (run 'init' first)")
+       observed: (1, "REJECTED (StateFileError): state file not found: <tmp>/s2.json (run 'init' first)")
+OK   create with empty technician
+       expected: (1, 'REJECTED (MissingValueError): cannot create: technician is missing')
+       observed: (1, 'REJECTED (MissingValueError): cannot create: technician is missing')
+OK   create with a missing argument (argparse exit code)
+       expected: 2
+       observed: 2
+OK   state file unchanged after both
+       expected: True
+       observed: True
+OK   BOOKING-0108 technician kept empty (not filled in)
+       expected: ''
+       observed: ''
+OK   confirm BOOKING-0108 with missing technician
+       expected: (1, 'REJECTED (MissingValueError): cannot confirm BOOKING-0108: technician is missing')
+       observed: (1, 'REJECTED (MissingValueError): cannot confirm BOOKING-0108: technician is missing')
+OK   0-byte state file reported, not overwritten
+       expected: (1, True, 0)
+       observed: (1, True, 0)
+RESULT: PASS
+
+T03 constraint violation: occupied slot and invalid transition
+OK   confirm BOOKING-0006 (Tech-A 14:00 held by BOOKING-0002), offline
+       expected: (1, 'REJECTED (SlotOccupiedError): cannot confirm BOOKING-0006: Tech-A at 14:00 is already occupied by BOOKING-0002')
+       observed: (1, 'REJECTED (SlotOccupiedError): cannot confirm BOOKING-0006: Tech-A at 14:00 is already occupied by BOOKING-0002')
+OK   create at the occupied slot
+       expected: (1, 'REJECTED (SlotOccupiedError): Tech-A at 14:00 is already occupied by BOOKING-0002')
+       observed: (1, 'REJECTED (SlotOccupiedError): Tech-A at 14:00 is already occupied by BOOKING-0002')
+OK   state file unchanged after both rejections
+       expected: True
+       observed: True
+OK   cancel a closed booking
+       expected: (1, "REJECTED (InvalidTransitionError): cannot cancel BOOKING-0003: status is 'closed' (allowed from: open, pending)")
+       observed: (1, "REJECTED (InvalidTransitionError): cannot cancel BOOKING-0003: status is 'closed' (allowed from: open, pending)")
+OK   state file still unchanged
+       expected: True
+       observed: True
+RESULT: PASS
+
+T04 offline simulation blocks the network, and the app makes no network call
+OK   control: 3 kinds of network call are blocked and counted
+       expected: ['create_connection blocked', 'getaddrinfo blocked', 'socket.connect blocked', 'attempts counted: 3']
+       observed: ['create_connection blocked', 'getaddrinfo blocked', 'socket.connect blocked', 'attempts counted: 3']
+OK   real command with network blocked: attempts counted
+       expected: '[offline] network attempts: 0'
+       observed: '[offline] network attempts: 0'
+RESULT: PASS
+
+T05 offline state survives a restart
+OK   new process: BOOKING-0022 status
+       expected: 'pending'
+       observed: 'pending'
+OK   new process: BOOKING-0013 status
+       expected: 'cancelled'
+       observed: 'cancelled'
+OK   read-only commands do not change the file
+       expected: True
+       observed: True
+OK   history actions in order
+       expected: ['init', 'confirm', 'cancel']
+       observed: ['init', 'confirm', 'cancel']
+RESULT: PASS
+
+T06 invalid input (22 cases)
+OK   create: slot 25:61
+       expected: 'InputError'
+       observed: 'InputError'
+OK   create: slot 9:00 (not HH:MM)
+       expected: 'InputError'
+       observed: 'InputError'
+OK   create: empty booking_id
+       expected: 'InputError'
+       observed: 'InputError'
+OK   create: duplicate booking_id
+       expected: 'InputError'
+       observed: 'InputError'
+OK   create: lower-case id
+       expected: 'InputError'
+       observed: 'InputError'
+OK   create: id with a space inside
+       expected: 'InputError'
+       observed: 'InputError'
+OK   create: unknown service
+       expected: 'InputError'
+       observed: 'InputError'
+OK   create: empty technician
+       expected: 'MissingValueError'
+       observed: 'MissingValueError'
+OK   create: whitespace-only service
+       expected: 'MissingValueError'
+       observed: 'MissingValueError'
+OK   create: occupied slot, other spelling 'TECH-B '
+       expected: 'SlotOccupiedError'
+       observed: 'SlotOccupiedError'
+OK   confirm: unknown booking id
+       expected: 'NotFoundError'
+       observed: 'NotFoundError'
+OK   complete: booking that is still open
+       expected: 'InvalidTransitionError'
+       observed: 'InvalidTransitionError'
+OK   cancel: closed booking
+       expected: 'InvalidTransitionError'
+       observed: 'InvalidTransitionError'
+OK   init: status 'Open' (capital)
+       expected: 'InputError'
+       observed: 'InputError'
+OK   init: status 'reopened'
+       expected: 'InputError'
+       observed: 'InputError'
+OK   init: slot 25:61
+       expected: 'InputError'
+       observed: 'InputError'
+OK   init: duplicate ids
+       expected: 'InputError'
+       observed: 'InputError'
+OK   init: wrong header
+       expected: 'InputError'
+       observed: 'InputError'
+OK   init: extra column
+       expected: 'InputError'
+       observed: 'InputError'
+OK   init: row with missing columns
+       expected: 'InputError'
+       observed: 'InputError'
+OK   init: unknown service
+       expected: 'InputError'
+       observed: 'InputError'
+OK   init: id with a space
+       expected: 'InputError'
+       observed: 'InputError'
+OK   state file unchanged after all rejected create/confirm/cancel
+       expected: True
+       observed: True
+OK   number of bookings still 8
+       expected: 8
+       observed: 8
+OK   BOM (Excel) CSV is accepted
+       expected: 24
+       observed: 24
+RESULT: PASS
+
+T07 corrupted or wrong state files are reported and never overwritten
+OK   empty (0 bytes): rejected
+       expected: 'StateFileError: state file is corrupted'
+       observed: 'StateFileError: state file is corrupted'
+OK   empty (0 bytes): file not overwritten
+       expected: ''
+       observed: ''
+OK   cut off JSON: rejected
+       expected: 'StateFileError: state file is corrupted'
+       observed: 'StateFileError: state file is corrupted'
+OK   cut off JSON: file not overwritten
+       expected: '{"bookings": {'
+       observed: '{"bookings": {'
+OK   a list: rejected
+       expected: 'StateFileError: state file is corrupted'
+       observed: 'StateFileError: state file is corrupted'
+OK   a list: file not overwritten
+       expected: '[]'
+       observed: '[]'
+OK   bookings is null: rejected
+       expected: 'StateFileError: state file is corrupted'
+       observed: 'StateFileError: state file is corrupted'
+OK   bookings is null: file not overwritten
+       expected: '{"bookings": null, "history": []}'
+       observed: '{"bookings": null, "history": []}'
+OK   unknown status: rejected
+       expected: 'StateFileError: state file is corrupted'
+       observed: 'StateFileError: state file is corrupted'
+OK   unknown status: file not overwritten
+       expected: '{"bookings": {"B1": {"booking_id":"B1","service":"Repair","slot":"09:00","status":"weird","technician":"Tech-A"}}, "history": []}'
+       observed: '{"bookings": {"B1": {"booking_id":"B1","service":"Repair","slot":"09:00","status":"weird","technician":"Tech-A"}}, "history": []}'
+OK   record id differs from its key: rejected
+       expected: 'StateFileError: state file is corrupted'
+       observed: 'StateFileError: state file is corrupted'
+OK   record id differs from its key: file not overwritten
+       expected: '{"bookings": {"B1": {"booking_id":"OTHER","service":"Repair","slot":"09:00","status":"open","technician":"Tech-A"}}, "history": []}'
+       observed: '{"bookings": {"B1": {"booking_id":"OTHER","service":"Repair","slot":"09:00","status":"open","technician":"Tech-A"}}, "history": []}'
+OK   missing 'history': rejected
+       expected: 'StateFileError: state file is corrupted'
+       observed: 'StateFileError: state file is corrupted'
+OK   missing 'history': file not overwritten
+       expected: '{"bookings": {}}'
+       observed: '{"bookings": {}}'
+RESULT: PASS
+
+T08 simulated bookings scenario
+OK   8 simulated bookings loaded, counts
+       expected: {'open': 5, 'pending': 2, 'closed': 1, 'cancelled': 0}
+       observed: {'open': 5, 'pending': 2, 'closed': 1, 'cancelled': 0}
+OK   confirm 0101 (Tech-A 09:00 held by 0102)
+       expected: 'SlotOccupiedError'
+       observed: 'SlotOccupiedError'
+OK   confirm 0103 (Tech-B 10:30 free)
+       expected: 'pending'
+       observed: 'pending'
+OK   confirm 0105 (Tech-B 14:00 held by 0104)
+       expected: 'SlotOccupiedError'
+       observed: 'SlotOccupiedError'
+OK   confirm 0108 (technician missing)
+       expected: 'MissingValueError'
+       observed: 'MissingValueError'
+OK   confirm 0107 (Tech-C 10:30 free)
+       expected: 'pending'
+       observed: 'pending'
+OK   confirm 0105 after 0104 is cancelled
+       expected: 'pending'
+       observed: 'pending'
+OK   final counts
+       expected: {'open': 2, 'pending': 4, 'closed': 1, 'cancelled': 1}
+       observed: {'open': 2, 'pending': 4, 'closed': 1, 'cancelled': 1}
+OK   reloaded file equals memory
+       expected: True
+       observed: True
+RESULT: PASS
+
+T09 defects found by QA: before and after the fix
+OK   Task 03 version (baseline/)
+       expected: 'SUMMARY: 11 defect(s) in 11 probes'
+       observed: 'SUMMARY: 11 defect(s) in 11 probes'
+OK   version 2 (booking_state.py)
+       expected: 'SUMMARY: 0 defect(s) in 11 probes'
+       observed: 'SUMMARY: 0 defect(s) in 11 probes'
+RESULT: PASS
+
+SUMMARY
+  t01_normal_offline         PASS  (8 checks)
+  t02_empty_missing          PASS  (10 checks)
+  t03_occupied_slot          PASS  (5 checks)
+  t04_offline_guard          PASS  (2 checks)
+  t05_offline_restart        PASS  (4 checks)
+  t06_invalid_input          PASS  (25 checks)
+  t07_corrupted_state        PASS  (14 checks)
+  t08_simulated_bookings     PASS  (9 checks)
+  t09_defect_regression      PASS  (2 checks)
+  TOTAL: 9/9 tests passed, 79 checks

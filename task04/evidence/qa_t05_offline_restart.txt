@@ -1,0 +1,14 @@
+T05 offline state survives a restart
+OK   new process: BOOKING-0022 status
+       expected: 'pending'
+       observed: 'pending'
+OK   new process: BOOKING-0013 status
+       expected: 'cancelled'
+       observed: 'cancelled'
+OK   read-only commands do not change the file
+       expected: True
+       observed: True
+OK   history actions in order
+       expected: ['init', 'confirm', 'cancel']
+       observed: ['init', 'confirm', 'cancel']
+RESULT: PASS

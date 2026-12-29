@@ -1,0 +1,8 @@
+T09 defects found by QA: before and after the fix
+OK   Task 03 version (baseline/)
+       expected: 'SUMMARY: 11 defect(s) in 11 probes'
+       observed: 'SUMMARY: 11 defect(s) in 11 probes'
+OK   version 2 (booking_state.py)
+       expected: 'SUMMARY: 0 defect(s) in 11 probes'
+       observed: 'SUMMARY: 0 defect(s) in 11 probes'
+RESULT: PASS

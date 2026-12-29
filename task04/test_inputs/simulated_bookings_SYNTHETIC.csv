@@ -1,0 +1,9 @@
+booking_id,service,slot,status,technician
+BOOKING-0101,Installation,09:00,open,Tech-A
+BOOKING-0102,Repair,09:00,pending,Tech-A
+BOOKING-0103,Consultation,10:30,open,Tech-B
+BOOKING-0104,Repair,14:00,pending,Tech-B
+BOOKING-0105,Installation,14:00,open,Tech-B
+BOOKING-0106,Consultation,09:00,closed,Tech-C
+BOOKING-0107,Repair,10:30,open,Tech-C
+BOOKING-0108,Installation,14:00,open,

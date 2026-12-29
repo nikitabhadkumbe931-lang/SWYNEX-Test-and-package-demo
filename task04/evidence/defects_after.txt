@@ -1,0 +1,13 @@
+Probe of: booking_state.py
+OK     D1  create 'Tech-A ' (trailing space) at occupied slot         expected=REJECTED observed=REJECTED
+OK     D1  create 'tech-a' (lower case) at occupied slot              expected=REJECTED observed=REJECTED
+OK     D1  confirm ' Tech-A ' while 'Tech-A' holds the same slot      expected=REJECTED observed=REJECTED
+OK     D2  init from CSV saved with a BOM (Excel style)               expected=ACCEPTED observed=ACCEPTED
+OK     D3  create id with a space inside 'BOOKING-9006 x'             expected=REJECTED observed=REJECTED
+OK     D3  create lower-case id 'booking-9007'                        expected=REJECTED observed=REJECTED
+OK     D3  init CSV with id containing a space                        expected=REJECTED observed=REJECTED
+OK     D4  create unknown service 'Plumbing'                          expected=REJECTED observed=REJECTED
+OK     D4  init CSV with unknown service 'Plumbing'                   expected=REJECTED observed=REJECTED
+OK     D5  init CSV row with missing columns (clear message)          expected=REJECTED observed=REJECTED
+OK     D6  load state file whose record id differs from its key       expected=REJECTED observed=REJECTED
+SUMMARY: 0 defect(s) in 11 probes

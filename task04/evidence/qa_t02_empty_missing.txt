@@ -1,0 +1,32 @@
+T02 empty and missing input
+OK   header-only CSV (exit code, message)
+       expected: (1, 'REJECTED (InputError): input has no records (empty file)')
+       observed: (1, 'REJECTED (InputError): input has no records (empty file)')
+OK   no state file created by the failed init
+       expected: False
+       observed: False
+OK   missing CSV file (exit code, starts with)
+       expected: (1, True)
+       observed: (1, True)
+OK   command before init (exit code, message)
+       expected: (1, "REJECTED (StateFileError): state file not found: <tmp>/s2.json (run 'init' first)")
+       observed: (1, "REJECTED (StateFileError): state file not found: <tmp>/s2.json (run 'init' first)")
+OK   create with empty technician
+       expected: (1, 'REJECTED (MissingValueError): cannot create: technician is missing')
+       observed: (1, 'REJECTED (MissingValueError): cannot create: technician is missing')
+OK   create with a missing argument (argparse exit code)
+       expected: 2
+       observed: 2
+OK   state file unchanged after both
+       expected: True
+       observed: True
+OK   BOOKING-0108 technician kept empty (not filled in)
+       expected: ''
+       observed: ''
+OK   confirm BOOKING-0108 with missing technician
+       expected: (1, 'REJECTED (MissingValueError): cannot confirm BOOKING-0108: technician is missing')
+       observed: (1, 'REJECTED (MissingValueError): cannot confirm BOOKING-0108: technician is missing')
+OK   0-byte state file reported, not overwritten
+       expected: (1, True, 0)
+       observed: (1, True, 0)
+RESULT: PASS

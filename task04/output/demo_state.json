@@ -1,0 +1,89 @@
+{
+  "bookings": {
+    "BOOKING-0101": {
+      "booking_id": "BOOKING-0101",
+      "service": "Installation",
+      "slot": "09:00",
+      "status": "open",
+      "technician": "Tech-A"
+    },
+    "BOOKING-0102": {
+      "booking_id": "BOOKING-0102",
+      "service": "Repair",
+      "slot": "09:00",
+      "status": "pending",
+      "technician": "Tech-A"
+    },
+    "BOOKING-0103": {
+      "booking_id": "BOOKING-0103",
+      "service": "Consultation",
+      "slot": "10:30",
+      "status": "pending",
+      "technician": "Tech-B"
+    },
+    "BOOKING-0104": {
+      "booking_id": "BOOKING-0104",
+      "service": "Repair",
+      "slot": "14:00",
+      "status": "cancelled",
+      "technician": "Tech-B"
+    },
+    "BOOKING-0105": {
+      "booking_id": "BOOKING-0105",
+      "service": "Installation",
+      "slot": "14:00",
+      "status": "pending",
+      "technician": "Tech-B"
+    },
+    "BOOKING-0106": {
+      "booking_id": "BOOKING-0106",
+      "service": "Consultation",
+      "slot": "09:00",
+      "status": "closed",
+      "technician": "Tech-C"
+    },
+    "BOOKING-0107": {
+      "booking_id": "BOOKING-0107",
+      "service": "Repair",
+      "slot": "10:30",
+      "status": "open",
+      "technician": "Tech-C"
+    },
+    "BOOKING-0108": {
+      "booking_id": "BOOKING-0108",
+      "service": "Installation",
+      "slot": "14:00",
+      "status": "open",
+      "technician": ""
+    }
+  },
+  "history": [
+    {
+      "time": "2026-12-29T02:08:59+00:00",
+      "booking_id": null,
+      "action": "init",
+      "detail": "loaded 8 records from simulated_bookings_SYNTHETIC.csv"
+    },
+    {
+      "time": "2026-12-29T02:08:59+00:00",
+      "booking_id": "BOOKING-0103",
+      "action": "confirm",
+      "from": "open",
+      "to": "pending"
+    },
+    {
+      "time": "2026-12-29T02:08:59+00:00",
+      "booking_id": "BOOKING-0104",
+      "action": "cancel",
+      "from": "pending",
+      "to": "cancelled"
+    },
+    {
+      "time": "2026-12-29T02:08:59+00:00",
+      "booking_id": "BOOKING-0105",
+      "action": "confirm",
+      "from": "open",
+      "to": "pending"
+    }
+  ]
+}

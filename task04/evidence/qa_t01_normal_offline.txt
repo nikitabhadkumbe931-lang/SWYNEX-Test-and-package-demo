@@ -1,0 +1,26 @@
+T01 normal input, offline, every command in a new process
+OK   init practice-data.csv (exit code, output)
+       expected: (0, 'OK: loaded 24 records into <tmp>/state.json')
+       observed: (0, 'OK: loaded 24 records into <tmp>/state.json')
+OK   offline: network attempts during init
+       expected: '[offline] network attempts: 0'
+       observed: '[offline] network attempts: 0'
+OK   status counts at start
+       expected: "status counts: {'open': 3, 'pending': 10, 'closed': 11, 'cancelled': 0}"
+       observed: "status counts: {'open': 3, 'pending': 10, 'closed': 11, 'cancelled': 0}"
+OK   confirm BOOKING-0022 (Tech-A 10:30 free)
+       expected: (0, 'OK: BOOKING-0022 is now pending')
+       observed: (0, 'OK: BOOKING-0022 is now pending')
+OK   complete BOOKING-0022
+       expected: (0, 'OK: BOOKING-0022 is now closed')
+       observed: (0, 'OK: BOOKING-0022 is now closed')
+OK   cancel BOOKING-0013
+       expected: (0, 'OK: BOOKING-0013 is now cancelled')
+       observed: (0, 'OK: BOOKING-0013 is now cancelled')
+OK   status counts after restart
+       expected: "status counts: {'open': 1, 'pending': 10, 'closed': 12, 'cancelled': 1}"
+       observed: "status counts: {'open': 1, 'pending': 10, 'closed': 12, 'cancelled': 1}"
+OK   offline: network attempts during the last command
+       expected: '[offline] network attempts: 0'
+       observed: '[offline] network attempts: 0'
+RESULT: PASS

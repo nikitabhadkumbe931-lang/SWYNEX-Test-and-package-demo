@@ -1,0 +1,8 @@
+T04 offline simulation blocks the network, and the app makes no network call
+OK   control: 3 kinds of network call are blocked and counted
+       expected: ['create_connection blocked', 'getaddrinfo blocked', 'socket.connect blocked', 'attempts counted: 3']
+       observed: ['create_connection blocked', 'getaddrinfo blocked', 'socket.connect blocked', 'attempts counted: 3']
+OK   real command with network blocked: attempts counted
+       expected: '[offline] network attempts: 0'
+       observed: '[offline] network attempts: 0'
+RESULT: PASS

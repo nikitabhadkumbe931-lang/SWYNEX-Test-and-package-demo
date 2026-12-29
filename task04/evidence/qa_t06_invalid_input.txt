@@ -1,0 +1,77 @@
+T06 invalid input (22 cases)
+OK   create: slot 25:61
+       expected: 'InputError'
+       observed: 'InputError'
+OK   create: slot 9:00 (not HH:MM)
+       expected: 'InputError'
+       observed: 'InputError'
+OK   create: empty booking_id
+       expected: 'InputError'
+       observed: 'InputError'
+OK   create: duplicate booking_id
+       expected: 'InputError'
+       observed: 'InputError'
+OK   create: lower-case id
+       expected: 'InputError'
+       observed: 'InputError'
+OK   create: id with a space inside
+       expected: 'InputError'
+       observed: 'InputError'
+OK   create: unknown service
+       expected: 'InputError'
+       observed: 'InputError'
+OK   create: empty technician
+       expected: 'MissingValueError'
+       observed: 'MissingValueError'
+OK   create: whitespace-only service
+       expected: 'MissingValueError'
+       observed: 'MissingValueError'
+OK   create: occupied slot, other spelling 'TECH-B '
+       expected: 'SlotOccupiedError'
+       observed: 'SlotOccupiedError'
+OK   confirm: unknown booking id
+       expected: 'NotFoundError'
+       observed: 'NotFoundError'
+OK   complete: booking that is still open
+       expected: 'InvalidTransitionError'
+       observed: 'InvalidTransitionError'
+OK   cancel: closed booking
+       expected: 'InvalidTransitionError'
+       observed: 'InvalidTransitionError'
+OK   init: status 'Open' (capital)
+       expected: 'InputError'
+       observed: 'InputError'
+OK   init: status 'reopened'
+       expected: 'InputError'
+       observed: 'InputError'
+OK   init: slot 25:61
+       expected: 'InputError'
+       observed: 'InputError'
+OK   init: duplicate ids
+       expected: 'InputError'
+       observed: 'InputError'
+OK   init: wrong header
+       expected: 'InputError'
+       observed: 'InputError'
+OK   init: extra column
+       expected: 'InputError'
+       observed: 'InputError'
+OK   init: row with missing columns
+       expected: 'InputError'
+       observed: 'InputError'
+OK   init: unknown service
+       expected: 'InputError'
+       observed: 'InputError'
+OK   init: id with a space
+       expected: 'InputError'
+       observed: 'InputError'
+OK   state file unchanged after all rejected create/confirm/cancel
+       expected: True
+       observed: True
+OK   number of bookings still 8
+       expected: 8
+       observed: 8
+OK   BOM (Excel) CSV is accepted
+       expected: 24
+       observed: 24
+RESULT: PASS

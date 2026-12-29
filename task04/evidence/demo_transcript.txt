@@ -1,0 +1,74 @@
+DEMO - booking state, offline, simulated (synthetic) bookings
+
+--- 1. Load the 8 simulated bookings (no network)
+$ python booking_state.py init test_inputs/simulated_bookings_SYNTHETIC.csv
+OK: loaded 8 records into output/demo_state.json
+(offline check) network attempts: 0
+
+--- 2. Status counts
+$ python booking_state.py summary
+status counts: {'open': 5, 'pending': 2, 'closed': 1, 'cancelled': 0}
+(offline check) network attempts: 0
+
+--- 3. Existing double bookings
+$ python booking_state.py conflicts
+0 double-booked group(s) in existing data (reported, not changed)
+(offline check) network attempts: 0
+
+--- 4. Confirm a booking whose slot is FREE (Tech-B 10:30)
+$ python booking_state.py confirm BOOKING-0103
+OK: BOOKING-0103 is now pending
+(offline check) network attempts: 0
+
+--- 5. Confirm a booking whose slot is OCCUPIED (Tech-B 14:00 held by 0104)
+$ python booking_state.py confirm BOOKING-0105
+REJECTED (SlotOccupiedError): cannot confirm BOOKING-0105: Tech-B at 14:00 is already occupied by BOOKING-0104
+(offline check) network attempts: 0
+
+--- 6. Invalid input: slot 25:61
+$ python booking_state.py create BOOKING-0109 Repair 25:61 Tech-C
+REJECTED (InputError): slot '25:61' is not HH:MM
+(offline check) network attempts: 0
+
+--- 7. Invalid input: technician with different spelling 'tech-b ' at an occupied slot
+$ python booking_state.py create BOOKING-0110 Repair 14:00 tech-b 
+REJECTED (SlotOccupiedError): tech-b at 14:00 is already occupied by BOOKING-0104
+(offline check) network attempts: 0
+
+--- 8. Invalid input: unknown service
+$ python booking_state.py create BOOKING-0111 Plumbing 10:30 Tech-C
+REJECTED (InputError): service 'Plumbing' not in ['Installation', 'Repair', 'Consultation']
+(offline check) network attempts: 0
+
+--- 9. Missing technician: BOOKING-0108 cannot be confirmed
+$ python booking_state.py confirm BOOKING-0108
+REJECTED (MissingValueError): cannot confirm BOOKING-0108: technician is missing
+(offline check) network attempts: 0
+
+--- 10. After a restart the saved state is still there
+$ python booking_state.py show BOOKING-0103
+{
+  "booking_id": "BOOKING-0103",
+  "service": "Consultation",
+  "slot": "10:30",
+  "status": "pending",
+  "technician": "Tech-B"
+}
+(offline check) network attempts: 0
+
+--- 11. Cancel BOOKING-0104 (frees Tech-B 14:00)
+$ python booking_state.py cancel BOOKING-0104
+OK: BOOKING-0104 is now cancelled
+(offline check) network attempts: 0
+
+--- 12. Now BOOKING-0105 can be confirmed
+$ python booking_state.py confirm BOOKING-0105
+OK: BOOKING-0105 is now pending
+(offline check) network attempts: 0
+
+--- 13. Final status counts
+$ python booking_state.py summary
+status counts: {'open': 3, 'pending': 3, 'closed': 1, 'cancelled': 1}
+(offline check) network attempts: 0
+
+DEMO FINISHED
